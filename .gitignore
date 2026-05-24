@@ -1,0 +1,21 @@
+# Виртуальное окружение
+venv/
+env/
+ENV/
+
+# Файлы с ключами
+.env
+
+# Результаты работы программы
+weather_*.txt
+
+# Логи
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
