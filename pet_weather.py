@@ -15,9 +15,13 @@
 # else:
 #     print('Город не найден в базе')
 
+import os
+from dotenv import load_dotenv
 import requests
 import argparse
 from datetime import datetime
+
+load_dotenv()
 
 parser = argparse.ArgumentParser(description='Погодная утилита')
 parser.add_argument('--city', '-c', required=True, help='Название города (на английском)')
@@ -28,7 +32,11 @@ parser.add_argument('--days', '-d', type=int, default=1, choices=[1, 3], help='�
 args = parser.parse_args()
 city = args.city
 
-API_KEY = '4f3a4a53f726670afb4627da8ce8aea9'
+API_KEY = os.getenv('OPENNWEATHER_API_KEY')
+
+if not API_KEY:
+    raise ValueError('Переменная окружения не найдена. Проверьте файл .env')
+
 
 if args.days == 1:
     url = f'http://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric&lang=ru'
